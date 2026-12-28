@@ -12,14 +12,14 @@
 	import { cleanName } from '$lib/ui/format';
 
 	const FIELDS = [
-		{ id: 'name', label: 'Name' },
-		{ id: 'birth_date', label: 'Birth date' },
-		{ id: 'birth_place', label: 'Birthplace' },
-		{ id: 'death_date', label: 'Death date' },
-		{ id: 'death_place', label: 'Place of death' },
-		{ id: 'parents', label: 'Parents' },
-		{ id: 'spouse', label: 'Spouse' },
-		{ id: 'other', label: 'Something else' }
+		{ id: 'name', label: 'Nombre' },
+		{ id: 'birth_date', label: 'Fecha de nacimiento' },
+		{ id: 'birth_place', label: 'Lugar de nacimiento' },
+		{ id: 'death_date', label: 'Fecha de defunción' },
+		{ id: 'death_place', label: 'Lugar de defunción' },
+		{ id: 'parents', label: 'Padres' },
+		{ id: 'spouse', label: 'Cónyuge' },
+		{ id: 'other', label: 'Otro dato' }
 	] as const;
 	type FieldId = (typeof FIELDS)[number]['id'];
 
@@ -104,7 +104,7 @@
 	}
 </script>
 
-<ModalShell kicker="Family collaboration" title="Dispute a fact" onclose={() => archiveStore.closeModal()}>
+<ModalShell kicker="Colaboración familiar" title="Señalar una discrepancia" onclose={() => archiveStore.closeModal()}>
 	{#if outcome?.ok}
 		<IntakeDone {outcome} noun="correction" />
 	{:else}
@@ -131,12 +131,12 @@
 			<div class="compare">
 				<div class="field">
 					<label for="d-current">The archive says</label>
-					<input id="d-current" class="input was" placeholder="Not recorded" bind:value={currentValue} />
+					<input id="d-current" class="input was" placeholder="Sin registrar" bind:value={currentValue} />
 				</div>
 				<span class="compare-arrow" aria-hidden="true"><Icon name="arrow-right" size={15} /></span>
 				<div class="field">
 					<label for="d-proposed">It should say</label>
-					<input id="d-proposed" class="input" data-autofocus placeholder="Your correction" bind:value={proposedValue} />
+					<input id="d-proposed" class="input" data-autofocus placeholder="Tu corrección" bind:value={proposedValue} />
 				</div>
 			</div>
 
@@ -145,7 +145,7 @@
 				<textarea
 					id="d-reason"
 					class="textarea"
-					placeholder="What you know, and how you know it."
+					placeholder="Qué dato tenés y de dónde surge."
 					bind:value={reason}
 					aria-invalid={tried && !reason.trim()}
 					required
@@ -154,7 +154,7 @@
 
 			<div class="field">
 				<label for="d-cite">Evidence, if you have it</label>
-				<input id="d-cite" class="input" placeholder="A record, a headstone, a letter, a link" bind:value={citation} />
+				<input id="d-cite" class="input" placeholder="Un acta, lápida, carta o enlace" bind:value={citation} />
 				<span class="hint">A dispute with a source is resolved far faster than one without.</span>
 			</div>
 
@@ -192,7 +192,7 @@
 			{#if tried && !valid}
 				<p class="foot-hint" role="alert">Missing: {missingLabels.join(', ')}</p>
 			{/if}
-			<button type="button" class="btn btn--ghost" onclick={() => archiveStore.closeModal()}>Cancel</button>
+			<button type="button" class="btn btn--ghost" onclick={() => archiveStore.closeModal()}>Cancelar</button>
 			<button type="button" class="btn btn--primary" disabled={busy} onclick={submit}>
 				{#if busy}<Icon name="spinner" size={14} spin />{/if}
 				{intakeIsLive() ? 'Send dispute' : 'Save receipt file'}

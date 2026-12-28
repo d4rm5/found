@@ -13,11 +13,11 @@
 	import { personById } from '$lib/ui/research';
 
 	const KINDS = [
-		{ id: 'parent', label: 'Parent' },
-		{ id: 'spouse', label: 'Spouse' },
-		{ id: 'sibling', label: 'Sibling' },
-		{ id: 'child', label: 'Child' },
-		{ id: 'other', label: 'Other' }
+		{ id: 'parent', label: 'Padre / Madre' },
+		{ id: 'spouse', label: 'Cónyuge' },
+		{ id: 'sibling', label: 'Hermano/a' },
+		{ id: 'child', label: 'Hijo/a' },
+		{ id: 'other', label: 'Otro' }
 	] as const;
 	type Kind = (typeof KINDS)[number]['id'];
 
@@ -80,7 +80,7 @@
 	}
 </script>
 
-<ModalShell kicker="Family collaboration" title="Suggest a relative" onclose={() => archiveStore.closeModal()}>
+<ModalShell kicker="Colaboración familiar" title="Sugerir un familiar" onclose={() => archiveStore.closeModal()}>
 	{#if outcome?.ok}
 		<IntakeDone {outcome} noun="suggestion" />
 	{:else}
@@ -114,7 +114,7 @@
 					id="s-name"
 					class="input"
 					data-autofocus
-					placeholder="As fully as you know it, with maiden name"
+					placeholder="Lo más completo posible"
 					bind:value={proposedName}
 					aria-invalid={tried && !proposedName.trim()}
 					required
@@ -124,17 +124,17 @@
 			<div class="form-row">
 				<div class="field">
 					<label for="s-born">Born</label>
-					<input id="s-born" class="input" placeholder="e.g. about 1842" bind:value={birthDate} />
+					<input id="s-born" class="input" placeholder="ej. ca. 1842" bind:value={birthDate} />
 				</div>
 				<div class="field">
 					<label for="s-bornplace">Birthplace</label>
-					<input id="s-bornplace" class="input" placeholder="Town, county, country" bind:value={birthPlace} />
+					<input id="s-bornplace" class="input" placeholder="Ciudad, provincia, país" bind:value={birthPlace} />
 				</div>
 			</div>
 			<div class="form-row">
 				<div class="field">
 					<label for="s-died">Died</label>
-					<input id="s-died" class="input" placeholder="Leave empty if living" bind:value={deathDate} />
+					<input id="s-died" class="input" placeholder="Dejar vacío si vive" bind:value={deathDate} />
 				</div>
 				<div class="field">
 					<label for="s-diedplace">Place of death</label>
@@ -147,7 +147,7 @@
 				<textarea
 					id="s-notes"
 					class="textarea"
-					placeholder="Where the connection comes from: a family story, a record, a photograph."
+					placeholder="De dónde surge el vínculo: relato familiar, acta o foto."
 					bind:value={notes}
 					aria-invalid={tried && !notes.trim()}
 					required
@@ -157,7 +157,7 @@
 
 			<div class="field">
 				<label for="s-cite">Evidence, if you have it</label>
-				<input id="s-cite" class="input" placeholder="A record, a headstone, a letter, a link" bind:value={citation} />
+				<input id="s-cite" class="input" placeholder="Un acta, lápida, carta o enlace" bind:value={citation} />
 			</div>
 
 			<div class="form-rule"></div>
@@ -169,7 +169,7 @@
 				</div>
 				<div class="field">
 					<label for="s-rel">How are you related?</label>
-					<input id="s-rel" class="input" placeholder="e.g. niece" bind:value={contributor.relation} />
+					<input id="s-rel" class="input" placeholder="ej. prima, sobrino" bind:value={contributor.relation} />
 				</div>
 			</div>
 
@@ -194,7 +194,7 @@
 			{#if tried && !valid}
 				<p class="foot-hint" role="alert">Missing: {missingLabels.join(', ')}</p>
 			{/if}
-			<button type="button" class="btn btn--ghost" onclick={() => archiveStore.closeModal()}>Cancel</button>
+			<button type="button" class="btn btn--ghost" onclick={() => archiveStore.closeModal()}>Cancelar</button>
 			<button type="button" class="btn btn--primary" disabled={busy} onclick={submit}>
 				{#if busy}<Icon name="spinner" size={14} spin />{/if}
 				{intakeIsLive() ? 'Send suggestion' : 'Save receipt file'}

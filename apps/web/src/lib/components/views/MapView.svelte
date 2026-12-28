@@ -861,8 +861,8 @@
 		<div class="cam float">
 			<button type="button" class="icon-btn" aria-label="Zoom in" onclick={() => handle?.map.zoomIn()}><Icon name="plus" size={15} /></button>
 			<button type="button" class="icon-btn" aria-label="Zoom out" onclick={() => handle?.map.zoomOut()}><Icon name="minus" size={15} /></button>
-			<button type="button" class="icon-btn" title="Fit all migration corridors" aria-label="Fit all migration corridors" onclick={() => handle?.fitToCorridors(ui.isMobile ? 40 : 120)}><Icon name="fit" size={15} /></button>
-			<button type="button" class="icon-btn" title="Reset the view" aria-label="Reset the view" onclick={() => { activeCorridorId = null; archiveStore.selectPlace(null); handle?.resetView(); }}><Icon name="compass" size={15} /></button>
+			<button type="button" class="icon-btn" title="Encuadrar todas las rutas migratorias" aria-label="Encuadrar todas las rutas migratorias" onclick={() => handle?.fitToCorridors(ui.isMobile ? 40 : 120)}><Icon name="fit" size={15} /></button>
+			<button type="button" class="icon-btn" title="Restablecer vista" aria-label="Restablecer vista" onclick={() => { activeCorridorId = null; archiveStore.selectPlace(null); handle?.resetView(); }}><Icon name="compass" size={15} /></button>
 		</div>
 	</div>
 
@@ -964,7 +964,7 @@
 				class={['icon-btn icon-btn--line play', playing && 'on']}
 				aria-pressed={playing}
 				aria-label={playing ? 'Pause the years' : 'Play through the years'}
-				title={playing ? 'Pause' : 'Play through the years'}
+				title={playing ? 'Pausar' : 'Reproducir cronología'}
 				disabled={extent[1] - extent[0] < 20}
 				onclick={togglePlay}
 			>

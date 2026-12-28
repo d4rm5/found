@@ -28,17 +28,17 @@
 	// --- Masthead ---
 
 	const lede = $derived.by(() => {
-		const people = `${fmtInt(ov.totalPeople)} ${ov.totalPeople === 1 ? 'person' : 'people'}`;
-		const depth = ov.maxGeneration > 1 ? ` across ${ov.maxGeneration} generations` : '';
+		const people = `${fmtInt(ov.totalPeople)} ${ov.totalPeople === 1 ? 'persona' : 'personas'}`;
+		const depth = ov.maxGeneration > 1 ? ` en ${ov.maxGeneration} generaciones` : '';
 		const proven = ov.verifiedOrDocumentedCount;
 		const urgent = ov.highPriorityMysteryCount;
 		const second =
 			proven > 0 && urgent > 0
-				? `${fmtInt(proven)} rest on named records; ${fmtInt(urgent)} urgent ${urgent === 1 ? 'question remains' : 'questions remain'} open.`
+				? `${fmtInt(proven)} cuentan con registros identificados; quedan ${fmtInt(urgent)} ${urgent === 1 ? 'pregunta urgente abierta' : 'preguntas urgentes abiertas'}.`
 				: proven > 0
-					? `${fmtInt(proven)} rest on named records.`
+					? `${fmtInt(proven)} cuentan con registros identificados.`
 					: urgent > 0
-						? `${fmtInt(urgent)} urgent ${urgent === 1 ? 'question remains' : 'questions remain'} open.`
+						? `Quedan ${fmtInt(urgent)} ${urgent === 1 ? 'pregunta urgente abierta' : 'preguntas urgentes abiertas'}.`
 						: '';
 		return [`${people}${depth}.`, second];
 	});
@@ -63,17 +63,17 @@
 
 	const figures = $derived<Array<{ value: string; label: string; view?: ActiveView }>>(
 		[
-			{ value: fmtInt(ov.totalPeople), label: 'people', view: 'ledger' as const },
-			{ value: String(ov.maxGeneration), label: 'generations', view: 'tree' as const },
-			{ value: String(countries), label: 'countries', view: 'map' as const },
-			{ value: fmtInt(ov.sourceCount), label: 'sources' },
-			{ value: fmtInt(ov.mediaCount), label: 'records', view: 'evidence' as const },
-			{ value: fmtInt(ov.mysteryCount), label: 'mysteries', view: 'mysteries' as const }
+			{ value: fmtInt(ov.totalPeople), label: 'personas', view: 'ledger' as const },
+			{ value: String(ov.maxGeneration), label: 'generaciones', view: 'tree' as const },
+			{ value: String(countries), label: 'países', view: 'map' as const },
+			{ value: fmtInt(ov.sourceCount), label: 'fuentes' },
+			{ value: fmtInt(ov.mediaCount), label: 'documentos', view: 'evidence' as const },
+			{ value: fmtInt(ov.mysteryCount), label: 'preguntas', view: 'mysteries' as const }
 		].filter((figure) => figure.value !== '0')
 	);
 
 	const TIERS: Tier[] = [1, 2, 3, 4];
-	const TIER_TAB: Record<Tier, string> = { 1: 'Marquee', 2: 'Turning points', 3: 'Anchors', 4: 'Frontiers' };
+	const TIER_TAB: Record<Tier, string> = { 1: 'Destacados', 2: 'Puntos clave', 3: 'Anclas', 4: 'Fronteras' };
 	const tierNodes = $derived<Record<Tier, NonNullable<typeof sig>['byTier']['tier1']>>({
 		1: sig?.byTier.tier1 ?? [],
 		2: sig?.byTier.tier2 ?? [],
@@ -135,11 +135,11 @@
 				</p>
 				<div class="cta stage-in" style:--stage="2">
 					<button type="button" class="btn btn--primary btn--lg" onclick={() => ui.go('tree')}>
-						Explore the tree
+						Explorar el árbol
 					</button>
 					{#if archiveStore.sourceKind !== 'local-file'}
 						<button type="button" class="btn btn--lg" onclick={() => ui.openIntake('submit-document')}>
-							Contribute a document
+							Aportar un documento
 						</button>
 					{/if}
 				</div>
@@ -148,9 +148,9 @@
 
 		{#if lifelinesDrawn}
 			<p class="key" aria-hidden="true">
-				<span><i class="ln"></i>One life each, birth to death</span>
-				<span class="weights"><i></i><i></i><i></i>Darker is better proven</span>
-				{#if hasNotable}<span><i class="ln ln--blue"></i>Historically significant</span>{/if}
+				<span><i class="ln"></i>Una línea por vida, de nacimiento a defunción</span>
+				<span class="weights"><i></i><i></i><i></i>Más oscuro, mejor probado</span>
+				{#if hasNotable}<span><i class="ln ln--blue"></i>Hito histórico o clave</span>{/if}
 			</p>
 		{/if}
 	</div>
@@ -160,12 +160,12 @@
 		<section class="band">
 			<div class="col">
 				<header class="head">
-					<h2>Evidence</h2>
+					<h2>Evidencia</h2>
 					<p class="head-note">
 						{#if ov.byEpistemic.length === 0 && ov.livingRedactedCount > 0}
-							All {fmtInt(ov.livingRedactedCount)} records protected
+							Los {fmtInt(ov.livingRedactedCount)} registros están protegidos
 						{:else}
-							<span class="num">{Math.round(ov.verifiedRatio * 100)}%</span> verified or documented
+							<span class="num">{Math.round(ov.verifiedRatio * 100)}%</span> verificados o documentados
 						{/if}
 					</p>
 				</header>
@@ -178,7 +178,7 @@
 								data-grade={row.grade}
 								style:flex-grow={row.count}
 								title="{GRADE_LABEL[row.grade]} · {fmtInt(row.count)}"
-								aria-label="{GRADE_LABEL[row.grade]}: {fmtInt(row.count)} people. Show them in the ledger"
+								aria-label="{GRADE_LABEL[row.grade]}: {fmtInt(row.count)} people. Ver en el registro"
 								onclick={() => filterByGrade(row.grade)}
 							></button>
 						{/each}
@@ -220,9 +220,9 @@
 			{#if hasSignificance}
 				<div class="col">
 					<header class="head">
-						<h2>Significance</h2>
+						<h2>Relevancia</h2>
 						<!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
-						<div class="tiers" role="tablist" aria-label="Significance tier" tabindex="-1" onkeydown={onTierKey}>
+						<div class="tiers" role="tablist" aria-label="Nivel de relevancia" tabindex="-1" onkeydown={onTierKey}>
 							{#each TIERS as t (t)}
 								{#if tierNodes[t].length > 0}
 									<button

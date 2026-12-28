@@ -28,14 +28,13 @@
 	}
 </script>
 
-<ModalShell kicker="Family access" title="Enter the family passcode" onclose={() => archiveStore.closeModal()}>
+<ModalShell kicker="Acceso familiar" title="Ingresá la contraseña familiar" onclose={() => archiveStore.closeModal()}>
 	<form class="form-stack" id="passcode-form" onsubmit={unlock}>
 		<p class="lede">
-			Contributions to this archive are limited to family. The passcode is the one shared by the
-			archive keeper.
+			Los aportes a este archivo están reservados a la familia. La contraseña es la compartida por quien administra el archivo.
 		</p>
 		<div class="field">
-			<label for="p-code">Passcode</label>
+			<label for="p-code">Contraseña</label>
 			<input
 				id="p-code"
 				class="input"
@@ -51,10 +50,10 @@
 		{/if}
 	</form>
 	{#snippet footer()}
-		<button type="button" class="btn btn--ghost" onclick={() => archiveStore.closeModal()}>Cancel</button>
+		<button type="button" class="btn btn--ghost" onclick={() => archiveStore.closeModal()}>Cancelar</button>
 		<button type="button" class="btn btn--primary" disabled={busy || !passcode.trim()} onclick={unlock}>
 			{#if busy}<Icon name="spinner" size={14} spin />{:else}<Icon name="lock" size={14} />{/if}
-			Unlock
+			Ingresar
 		</button>
 	{/snippet}
 </ModalShell>

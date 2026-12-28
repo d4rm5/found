@@ -183,7 +183,7 @@
 				{#if people.length > 0}
 					<div class="group">
 						<div class="kicker group-head">
-							<span>People</span><span>{fmtInt(results.people.length)}</span>
+							<span>Personas</span><span>{fmtInt(results.people.length)}</span>
 						</div>
 						{#each people as person (person.id)}
 							{const tier = $derived(tierFor(person.id))}
@@ -213,7 +213,7 @@
 				{#if places.length > 0}
 					<div class="group">
 						<div class="kicker group-head">
-							<span>Places</span><span>{fmtInt(results.places.length)}</span>
+							<span>Lugares</span><span>{fmtInt(results.places.length)}</span>
 						</div>
 						{#each places as place (place.id)}
 							{const i = $derived(indexOf('place', place.id))}
@@ -235,7 +235,7 @@
 				{#if stories.length > 0}
 					<div class="group">
 						<div class="kicker group-head">
-							<span>Stories</span><span>{fmtInt(results.stories.length)}</span>
+							<span>Historias</span><span>{fmtInt(results.stories.length)}</span>
 						</div>
 						{#each stories as story (story.id)}
 							{const i = $derived(indexOf('story', story.id))}
@@ -257,7 +257,7 @@
 				{#if mysteries.length > 0}
 					<div class="group">
 						<div class="kicker group-head">
-							<span>Open mysteries</span><span>{fmtInt(results.mysteries.length)}</span>
+							<span>Preguntas abiertas</span><span>{fmtInt(results.mysteries.length)}</span>
 						</div>
 						{#each mysteries as mystery (mystery.id)}
 							{const i = $derived(indexOf('mystery', mystery.id))}
@@ -278,9 +278,9 @@
 				{/if}
 				<button type="button" class="see-all" onclick={seeAllInLedger}>
 					<span>
-						Filter the ledger by “{query}”
+						Filtrar el registro por “{query}”
 						{#if results.sources.length > 0}
-							<span class="muted">· {fmtInt(results.sources.length)} matching sources</span>
+							<span class="muted">· {fmtInt(results.sources.length)} fuentes coincidentes</span>
 						{/if}
 					</span>
 					<Icon name="arrow-right" size={14} />

@@ -64,8 +64,8 @@
 </script>
 
 <ModalShell
-	kicker="Zero-upload local mode"
-	title="Open a local tree"
+	kicker="Modo local sin subida"
+	title="Abrir un árbol local"
 	size="lg"
 	onclose={() => archiveStore.closeModal()}
 >
@@ -82,14 +82,14 @@
 		>
 			{#if archiveStore.loading}
 				<Icon name="spinner" size={22} spin />
-				<p class="drop-title serif">Reading {picked?.name ?? 'your file'}…</p>
-				<p class="drop-sub">Parsing in a Web Worker. This tab stays responsive, and offline.</p>
+				<p class="drop-title serif">Leyendo {picked?.name ?? 'tu archivo'}…</p>
+				<p class="drop-sub">Procesando en tu navegador, sin subir nada.</p>
 			{:else}
 				<Icon name="folder" size={24} />
-				<p class="drop-title serif">Drop your family file here</p>
-				<p class="drop-sub">or</p>
+				<p class="drop-title serif">Arrastrá tu archivo familiar acá</p>
+				<p class="drop-sub">o</p>
 				<button type="button" class="btn btn--primary btn--lg" data-autofocus onclick={() => fileInput?.click()}>
-					Choose a file
+					Elegir archivo
 				</button>
 			{/if}
 			<input
@@ -129,7 +129,7 @@
 				<input type="checkbox" bind:checked={keep} disabled={!archiveStore.opfsAvailable} />
 				<span class="box" aria-hidden="true"><Icon name="check" size={12} /></span>
 				<span class="keep-text">
-					<span class="keep-title">Keep a protected copy in this browser</span>
+					<span class="keep-title">Guardar una copia protegida en este navegador</span>
 					<span class="keep-sub">
 						Stored in the Origin Private File System: readable only by this site, on this device.
 						To reflect edits from your genealogy app later, reopen the updated file.
@@ -143,23 +143,23 @@
 			{#if archiveStore.hasOpfsSaved}
 				<div class="saved">
 					<Icon name="file" size={15} />
-					<span class="saved-text">An archive is already saved in this browser.</span>
-					<button type="button" class="btn btn--sm" onclick={restore}>Restore it</button>
-					<button type="button" class="btn btn--sm btn--ghost" onclick={() => archiveStore.clearSavedOpfs()}>Delete</button>
+					<span class="saved-text">Ya hay un archivo guardado en este navegador.</span>
+					<button type="button" class="btn btn--sm" onclick={restore}>Restaurarlo</button>
+					<button type="button" class="btn btn--sm btn--ghost" onclick={() => archiveStore.clearSavedOpfs()}>Borrar</button>
 				</div>
 			{/if}
 		</div>
 
-		<!-- Privacy guarantee -->
+		<!-- Garantía de privacidad -->
 		<section class="guarantee" aria-labelledby="guarantee-title">
-			<h3 id="guarantee-title" class="kicker"><Icon name="shield" size={12} /> Privacy guarantee</h3>
+			<h3 id="guarantee-title" class="kicker"><Icon name="shield" size={12} /> Garantía de privacidad</h3>
 			<ul>
 				<li>
-					<strong>Nothing is uploaded.</strong> The file is read and parsed inside a Web Worker in this
+					<strong>No se sube nada.</strong> The file is read and parsed inside a Web Worker in this
 					tab. There is no server step.
 				</li>
 				<li>
-					<strong>The browser enforces it.</strong> This page ships a Content-Security-Policy of
+					<strong>El navegador lo garantiza.</strong> This page ships a Content-Security-Policy of
 					<span class="num">connect-src 'self'</span>, so it cannot send your data to another origin
 					even by mistake.
 				</li>

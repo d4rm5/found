@@ -75,7 +75,7 @@
 	<div class="page">
 		<header class="head">
 			<div>
-				<p class="kicker">Open questions</p>
+				<p class="kicker">Preguntas abiertas</p>
 				<h1 class="display">Help us solve this</h1>
 			</div>
 			<p class="head-note serif">
@@ -164,7 +164,7 @@
 								class="btn btn--sm btn--primary"
 								onclick={() => ui.openIntake('submit-document', { personId: m.personId, mysteryId: m.id })}
 							>
-								<Icon name="upload" size={13} /> I have a record
+								<Icon name="upload" size={13} /> Tengo un documento
 							</button>
 						</span>
 					</div>
@@ -174,7 +174,7 @@
 				</li>
 			{:else}
 				<li class="empty serif">
-					{view.all.length === 0 ? 'Nothing is waiting to be solved.' : 'No open mysteries match these filters.'}
+					{view.all.length === 0 ? 'Nothing is waiting to be solved.' : 'No hay preguntas abiertas match these filters.'}
 				</li>
 			{/each}
 		</ul>

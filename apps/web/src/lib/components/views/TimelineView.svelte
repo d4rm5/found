@@ -106,14 +106,13 @@
 	<div class="page">
 		<header class="head">
 			<div>
-				<p class="kicker">Chronology</p>
-				<h1 class="display">Timeline</h1>
+				<p class="kicker">Cronología</p>
+				<h1 class="display">Línea de tiempo</h1>
 			</div>
 			<p class="head-note">
-				<span class="num">{fmtInt(data.totalCount)}</span> recorded events{#if archiveStore.yearExtent}{' '}between
-					<span class="num">{archiveStore.yearExtent[0]}</span> and
-					<span class="num">{archiveStore.yearExtent[1]}</span>{/if}. Each row carries the strength of the
-				person it concerns.
+				<span class="num">{fmtInt(data.totalCount)}</span> eventos registrados{#if archiveStore.yearExtent}{' '}entre
+					<span class="num">{archiveStore.yearExtent[0]}</span> y
+					<span class="num">{archiveStore.yearExtent[1]}</span>{/if}. Cada fila refleja la solidez documental de la persona.
 			</p>
 		</header>
 
@@ -124,8 +123,8 @@
 					<button
 						type="button"
 						class={['strip-bar', bar.century === active && 'on']}
-						title="{bar.decade}s · {bar.count} events"
-						aria-label="{bar.decade}s, {bar.count} events"
+						title="{bar.decade}s · {bar.count} eventos"
+						aria-label="{bar.decade}s, {bar.count} eventos"
 						onclick={() => choose(bar.century)}
 					>
 						<i style:height="{Math.max(3, (bar.count / strip.max) * 100)}%"></i>
@@ -149,13 +148,13 @@
 						archiveStore.clearFilters();
 					}}
 				>
-					<Icon name="close" size={12} /> Clear filters
+					<Icon name="close" size={12} /> Limpiar filtros
 				</button>
 			{/if}
 		</div>
 
 		<div class="layout">
-			<nav class="rail" aria-label="Centuries">
+			<nav class="rail" aria-label="Siglos">
 				{#each data.centuries as c (c.century)}
 					<button
 						type="button"
@@ -175,16 +174,16 @@
 						aria-current={active === 'undated' ? 'true' : undefined}
 						onclick={() => choose('undated')}
 					>
-						<span class="rail-label serif">Undated</span>
-						<span class="num rail-years">no year</span>
+						<span class="rail-label serif">Sin fecha</span>
+						<span class="num rail-years">sin año</span>
 						<span class="num rail-count">{fmtInt(data.undated.length)}</span>
 					</button>
 				{/if}
 			</nav>
 
-			<div class="events">
+			<div class="eventos">
 				{#if activeTotal === 0}
-					<p class="empty serif">No events match these filters.</p>
+					<p class="empty serif">Ningún evento coincide con estos filtros.</p>
 				{/if}
 				{#each decadeGroups as group (group.label)}
 					<section class="decade">
@@ -239,7 +238,7 @@
 	.head {
 		display: flex;
 		align-items: flex-end;
-		justify-content: space-between;
+		justify-content: space-entre;
 		gap: 40px;
 		padding: 44px 0 22px;
 	}

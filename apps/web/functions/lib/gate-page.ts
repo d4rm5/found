@@ -6,10 +6,10 @@
 export type GateNotice = "invalid_passcode" | "invalid_invite" | "rate_limited" | "misconfigured" | null;
 
 const NOTICES: Record<Exclude<GateNotice, null>, string> = {
-  invalid_passcode: "That passcode didn’t match. Check your invitation and try again.",
-  invalid_invite: "That invitation link is no longer valid. Enter the passcode instead.",
-  rate_limited: "Too many attempts. Wait a few minutes, then try again.",
-  misconfigured: "This archive is not available right now. Please let its owner know.",
+  invalid_passcode: "La contraseña no coincide. Revisá tu invitación e intentá de nuevo.",
+  invalid_invite: "Ese enlace de invitación ya no es válido. Ingresá la contraseña.",
+  rate_limited: "Demasiados intentos. Esperá unos minutos y volvé a probar.",
+  misconfigured: "Este archivo no está disponible en este momento. Avisale a su responsable.",
 };
 
 const GATE_CSP =
@@ -58,33 +58,33 @@ export function renderGatePage(
     ? noticeHtml
     : `<form method="post" action="/api/auth/unlock" autocomplete="off">
 <input type="hidden" name="next" value="${escapeHtml(options.next ?? "/")}">
-<label for="passcode">Family passcode</label>
+<label for="passcode">Contraseña familiar</label>
 <div class="field">
 <input id="passcode" name="passcode" type="password" required autofocus autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="256"${notice ? ' aria-invalid="true" aria-describedby="notice"' : ""}>
-<button type="submit">Unlock <span aria-hidden="true">&rarr;</span></button>
+<button type="submit">Ingresar <span aria-hidden="true">&rarr;</span></button>
 </div>
 ${noticeHtml}
 </form>`;
 
   const html = `<!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="same-origin">
-<title>Private family archive</title>
+<title>Archivo familiar privado</title>
 <link rel="icon" href="/favicon.svg">
 <style>${STYLES}</style>
 </head>
 <body>
 <main>
 <div class="rule"></div>
-<div class="eyebrow"><span>Found</span><span>Private archive</span></div>
-<h1>${locked ? "This archive is resting." : "A family archive, kept for family."}</h1>
-<p>${locked ? "It will be back once its owner finishes setting it up." : "Enter the passcode from your invitation to open the tree, the map and the stories behind them."}</p>
+<div class="eyebrow"><span>Found</span><span>Archivo privado</span></div>
+<h1>${locked ? "Este archivo está en pausa." : "Un archivo familiar, guardado para la familia."}</h1>
+<p>${locked ? "Volverá a estar disponible cuando termine la configuración." : "Ingresá la contraseña de tu invitación para abrir el árbol, el atlas y las historias de la familia."}</p>
 ${form}
-<footer>Shared by invitation only. Nothing here is indexed or public.</footer>
+<footer>Acceso solo por invitación. Nada aquí es público ni indexado.</footer>
 </main>
 </body>
 </html>`;

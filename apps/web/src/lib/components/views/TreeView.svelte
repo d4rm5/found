@@ -36,11 +36,11 @@
 	import { fadeIn, fadeOut, popIn, popOut, sheetIn, sheetOut } from '$lib/ui/motion';
 
 	const MODES: Array<{ id: TreePerspective; label: string; short: string; icon: IconName }> = [
-		{ id: 'hourglass', label: 'Hourglass', short: 'Hourglass', icon: 'hourglass' },
-		{ id: 'pedigree', label: 'Pedigree', short: 'Pedigree', icon: 'tree' },
-		{ id: 'descendant', label: 'Descendant', short: 'Descend.', icon: 'users' },
-		{ id: 'fan', label: 'Fan chart', short: 'Fan', icon: 'fan' },
-		{ id: 'path', label: 'Relationship path', short: 'Path', icon: 'route' }
+		{ id: 'hourglass', label: 'Reloj de arena', short: 'Reloj', icon: 'hourglass' },
+		{ id: 'pedigree', label: 'Pedigrí', short: 'Pedigrí', icon: 'tree' },
+		{ id: 'descendant', label: 'Descendientes', short: 'Descend.', icon: 'users' },
+		{ id: 'fan', label: 'Abanico', short: 'Abanico', icon: 'fan' },
+		{ id: 'path', label: 'Parentesco', short: 'Vínculo', icon: 'route' }
 	];
 
 	type Cam = { x: number; y: number; k: number };
@@ -1069,7 +1069,7 @@
 					<div class="pop float" role="dialog" aria-label="View the tree as" in:popIn={{ y: -6 }} out:popOut>
 						<PersonPicker
 							autofocus
-							placeholder="View the tree as…"
+							placeholder="Ver el árbol desde…"
 							suggestions={rootSuggestions}
 							suggestionsLabel="Home, selected & notable"
 							excludeId={isPath ? null : rootId}
@@ -1079,7 +1079,7 @@
 				{/if}
 			</div>
 			{#if rootId !== bundle.probandId}
-				<button type="button" class="icon-btn icon-btn--line" title="Back to the home person" aria-label="Back to the home person" onclick={() => viewAs(bundle.probandId)}>
+				<button type="button" class="icon-btn icon-btn--line" title="Volver a la persona raíz" aria-label="Volver a la persona raíz" onclick={() => viewAs(bundle.probandId)}>
 					<Icon name="home" size={15} />
 				</button>
 			{/if}
@@ -1090,7 +1090,7 @@
 				type="button"
 				class="icon-btn icon-btn--line"
 				disabled={isFan}
-				title={vertical ? 'Lay out left to right' : 'Lay out bottom to top'}
+				title={vertical ? 'Disposición horizontal' : 'Disposición vertical'}
 				aria-label="Toggle tree orientation"
 				onclick={() => archiveStore.setTreeOrientation(vertical ? 'horizontal' : 'vertical')}
 			>
@@ -1132,7 +1132,7 @@
 				<span title={completeTo.title}>{completeTo.label}</span>
 			{/if}
 			{#if layout.repeatOccurrenceCount > 0}
-				<span title="The same ancestor reached by more than one line (pedigree collapse)">
+				<span title="Mismo ancestro alcanzado por más de una línea (colapso de pedigrí)">
 					{layout.repeatOccurrenceCount} repeat
 				</span>
 			{/if}
@@ -1378,7 +1378,7 @@
 							{#if v.node.person.isRedactedPlaceholder}
 								<span class="n-grade">Protected</span>
 								{#if v.node.isRepeatOccurrence}
-									<span class="n-repeat" title="Appears earlier in this view (pedigree collapse)">
+									<span class="n-repeat" title="Aparece antes en esta vista (colapso de pedigrí)">
 										<Icon name="repeat" size={11} /> repeat
 									</span>
 								{/if}
@@ -1388,7 +1388,7 @@
 								</span>
 								<span class="n-grade">{v.conf.tierLabel}</span>
 								{#if v.node.isRepeatOccurrence}
-									<span class="n-repeat" title="Appears earlier in this view (pedigree collapse)">
+									<span class="n-repeat" title="Aparece antes en esta vista (colapso de pedigrí)">
 										<Icon name="repeat" size={11} /> repeat
 									</span>
 								{:else}
@@ -1469,7 +1469,7 @@
 				{/if}
 				<span class="path-ends">
 					<span class="truncate">{rootPerson ? personDisplayName(rootPerson) : ''}</span>
-					<button type="button" class="icon-btn" title="Swap direction" aria-label="Swap the two people" onclick={swapPath}>
+					<button type="button" class="icon-btn" title="Invertir dirección" aria-label="Swap the two people" onclick={swapPath}>
 						<Icon name="swap" size={14} />
 					</button>
 					<span class="pop-anchor">
@@ -1481,7 +1481,7 @@
 							<div class="pop pop--right float" role="dialog" aria-label="Find the path to" in:popIn={{ y: -6, origin: 'top right' }} out:popOut={{ origin: 'top right' }}>
 								<PersonPicker
 									autofocus
-									placeholder="Find the path to…"
+									placeholder="Buscar vínculo con…"
 									suggestions={rootSuggestions}
 									suggestionsLabel="Notable"
 									excludeId={rootId}
@@ -1536,8 +1536,8 @@
 				<span class="num zoom-pct" aria-live="off">{Math.round(cam.k * 100)}%</span>
 				<button type="button" class="icon-btn" aria-label="Zoom out" onclick={() => zoomStep(1 / 1.4)}><Icon name="minus" size={15} /></button>
 				<span class="zoom-sep"></span>
-				<button type="button" class="icon-btn" title="Fit everything" aria-label="Fit the whole tree" onclick={() => { userMoved = true; moveTo(fitCamera()); }}><Icon name="fit" size={15} /></button>
-				<button type="button" class="icon-btn" title="Back to the focal person" aria-label="Recentre on the focal person" onclick={() => { userMoved = false; moveTo(homeCamera()); }}><Icon name="target" size={15} /></button>
+				<button type="button" class="icon-btn" title="Encuadrar todo" aria-label="Encuadrar todo el árbol" onclick={() => { userMoved = true; moveTo(fitCamera()); }}><Icon name="fit" size={15} /></button>
+				<button type="button" class="icon-btn" title="Centrar en la persona actual" aria-label="Centrar en la persona actual" onclick={() => { userMoved = false; moveTo(homeCamera()); }}><Icon name="target" size={15} /></button>
 			</div>
 			{#if layout.nodes.length > 3 && clipped}
 				<!-- svelte-ignore a11y_no_static_element_interactions -->
@@ -1649,7 +1649,7 @@
 			</span>
 		</button>
 		{#if inView.has(person.id)}
-			<span class="rail-here num" title="In the current view">in view</span>
+			<span class="rail-here num" title="In the current view">en vista</span>
 		{:else if person.id !== rootId}
 			<button
 				type="button"

@@ -3,14 +3,14 @@
 	import type { IconName } from './Icon.svelte';
 
 	export const VIEWS: Array<{ id: ActiveView; label: string; icon: IconName }> = [
-		{ id: 'overview', label: 'Index', icon: 'index' },
-		{ id: 'tree', label: 'Tree', icon: 'tree' },
+		{ id: 'overview', label: 'Índice', icon: 'index' },
+		{ id: 'tree', label: 'Árbol', icon: 'tree' },
 		{ id: 'map', label: 'Atlas', icon: 'globe' },
-		{ id: 'timeline', label: 'Timeline', icon: 'clock' },
-		{ id: 'stories', label: 'Stories', icon: 'book' },
-		{ id: 'mysteries', label: 'Mysteries', icon: 'help' },
-		{ id: 'evidence', label: 'Evidence', icon: 'image' },
-		{ id: 'ledger', label: 'Ledger', icon: 'table' }
+		{ id: 'timeline', label: 'Línea de tiempo', icon: 'clock' },
+		{ id: 'stories', label: 'Historias', icon: 'book' },
+		{ id: 'mysteries', label: 'Preguntas', icon: 'help' },
+		{ id: 'evidence', label: 'Fuentes', icon: 'image' },
+		{ id: 'ledger', label: 'Registro', icon: 'table' }
 	];
 </script>
 
@@ -51,7 +51,7 @@
 </script>
 
 <header class="header">
-	<button type="button" class="brand" onclick={() => ui.go('overview')} aria-label="Found — research index">
+	<button type="button" class="brand" onclick={() => ui.go('overview')} aria-label="Found — índice del archivo">
 		<svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true">
 			<path d="M6 0.6 11.4 6 6 11.4 0.6 6Z" fill="currentColor" />
 		</svg>
@@ -59,13 +59,13 @@
 	</button>
 	{#if archiveStore.sourceKind === 'local-file'}
 		<!-- The one state worth a mark: this tree is the reader's own file, not the family's. -->
-		<span class="local" title="{archiveStore.sourceLabel}. Open on this device only; nothing is uploaded.">
+		<span class="local" title="{archiveStore.sourceLabel}. Abierto solo en este dispositivo; no se sube nada.">
 			<Icon name="lock" size={12} />
-			<span class="sr-only">Local file, open on this device only</span>
+			<span class="sr-only">Archivo local, abierto solo en este dispositivo</span>
 		</span>
 	{/if}
 
-	<nav class="nav" aria-label="Archive views" bind:this={navEl}>
+	<nav class="nav" aria-label="Vistas del archivo" bind:this={navEl}>
 		{#each VIEWS as view (view.id)}
 			<button
 				type="button"
@@ -91,7 +91,7 @@
 		<button
 			type="button"
 			class="icon-btn mobile-only"
-			aria-label="Search the archive"
+			aria-label="Buscar en el archivo"
 			onclick={() => (ui.searchOpen = true)}
 		>
 			<Icon name="search" size={18} />
@@ -102,12 +102,12 @@
 			onclick={() => archiveStore.openModal('drop-file')}
 		>
 			<Icon name="folder" size={15} />
-			Open local tree
+			Abrir árbol local
 		</button>
 		<button
 			type="button"
 			class="icon-btn theme-toggle"
-			aria-label={archiveStore.theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
+			aria-label={archiveStore.theme === 'light' ? 'Cambiar a tema oscuro' : 'Cambiar a tema claro'}
 			aria-pressed={archiveStore.theme === 'dark'}
 			onclick={() => archiveStore.toggleTheme()}
 		>

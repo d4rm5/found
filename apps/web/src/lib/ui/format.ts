@@ -28,30 +28,30 @@ export const GRADE_ORDER: EpistemicGrade[] = [
 ];
 
 export const GRADE_LABEL: Record<EpistemicGrade, string> = {
-	verified: 'Verified Primary',
-	documented: 'Documented',
-	strongly_supported: 'Strongly Supported',
-	likely: 'Likely',
-	candidate: 'Candidate',
-	disputed: 'Disputed'
+	verified: 'Primario verificado',
+	documented: 'Documentado',
+	strongly_supported: 'Muy respaldado',
+	likely: 'Probable',
+	candidate: 'Hipótesis / Candidato',
+	disputed: 'En disputa'
 };
 
 export const GRADE_SHORT: Record<EpistemicGrade, string> = {
-	verified: 'Verified',
-	documented: 'Documented',
-	strongly_supported: 'Strong',
-	likely: 'Likely',
-	candidate: 'Candidate',
-	disputed: 'Disputed'
+	verified: 'Verificado',
+	documented: 'Documentado',
+	strongly_supported: 'Fuerte',
+	likely: 'Probable',
+	candidate: 'Hipótesis / Candidato',
+	disputed: 'En disputa'
 };
 
 export const GRADE_NOTE: Record<EpistemicGrade, string> = {
-	verified: 'Primary record seen and matched',
-	documented: 'Cited in a named record',
-	strongly_supported: 'Several records agree',
-	likely: 'Best reading of thin evidence',
-	candidate: 'A lead, not yet a fact',
-	disputed: 'Records contradict each other'
+	verified: 'Registro primario leído y verificado',
+	documented: 'Citado en un registro identificado',
+	strongly_supported: 'Varias fuentes independientes coinciden',
+	likely: 'Mejor lectura con evidencia parcial',
+	candidate: 'Pista o relato oral, aún sin acta',
+	disputed: 'Hay contradicción entre fuentes'
 };
 
 /** Nominal bar count per grade, used for legends where no person is involved. */
@@ -65,12 +65,12 @@ export const GRADE_BARS: Record<EpistemicGrade, 1 | 2 | 3 | 4 | 5> = {
 };
 
 export const STATUS_LABEL: Record<ResearchStatus, string> = {
-	complete: 'Complete',
-	partial: 'Partial',
-	cold: 'Cold trail',
-	low_confidence: 'Low confidence',
-	open: 'Open',
-	living: 'Living'
+	complete: 'Completo',
+	partial: 'Parcial',
+	cold: 'Pista fría',
+	low_confidence: 'Confianza baja',
+	open: 'Abierto',
+	living: 'Vivo'
 };
 
 export const STATUS_ORDER: ResearchStatus[] = [
@@ -92,47 +92,47 @@ export const TIER_META: Record<
 > = {
 	1: {
 		numeral: 'I',
-		label: 'Marquee Historical Figure',
-		plural: 'Marquee Historical Figures',
-		note: 'People who appear in public history, not just family records'
+		label: 'Figura histórica destacada',
+		plural: 'Figuras históricas destacadas',
+		note: 'Personas documentadas en la historia pública o el horizonte más antiguo'
 	},
 	2: {
 		numeral: 'II',
-		label: 'Pivotal Turning Point',
-		plural: 'Pivotal Turning Points',
-		note: 'Migrations, namesakes and audit catches that redirected the line'
+		label: 'Punto de inflexión',
+		plural: 'Puntos de inflexión',
+		note: 'Migraciones y hallazgos clave que marcaron la historia de la rama'
 	},
 	3: {
 		numeral: 'III',
-		label: 'Documented Anchor',
-		plural: 'Documented Anchors',
-		note: 'Well-evidenced ancestors that hold the tree together'
+		label: 'Ancla documental',
+		plural: 'Anclas documentales',
+		note: 'Ancestros bien documentados que sostienen el árbol'
 	},
 	4: {
 		numeral: 'IV',
-		label: 'Open Frontier',
-		plural: 'Open Frontiers',
-		note: 'Where the paper trail currently ends'
+		label: 'Frontera abierta',
+		plural: 'Fronteras abiertas',
+		note: 'Donde hoy se detiene el rastro documental'
 	}
 };
 
 // --- Events, media, sources ---
 
 export const EVENT_LABEL: Record<EventKind, string> = {
-	birth: 'Birth',
-	baptism: 'Baptism',
-	census: 'Census',
-	marriage: 'Marriage',
-	marriage_banns: 'Banns',
-	residence: 'Residence',
-	migration: 'Migration',
-	occupation: 'Occupation',
-	military: 'Military',
-	will: 'Will',
-	notarial_deed: 'Deed',
-	death: 'Death',
-	burial: 'Burial',
-	other: 'Record'
+	birth: 'Nacimiento',
+	baptism: 'Bautismo',
+	census: 'Censo',
+	marriage: 'Matrimonio',
+	marriage_banns: 'Amonestaciones',
+	residence: 'Residencia',
+	migration: 'Migración',
+	occupation: 'Oficio',
+	military: 'Militar',
+	will: 'Testamento',
+	notarial_deed: 'Escritura',
+	death: 'Defunción',
+	burial: 'Sepultura',
+	other: 'Registro'
 };
 
 export const EVENT_KINDS: EventKind[] = [
@@ -153,13 +153,13 @@ export const EVENT_KINDS: EventKind[] = [
 ];
 
 export const MEDIA_LABEL: Record<MediaCategory, string> = {
-	portrait: 'Portraits',
-	census: 'Census',
-	'vital-record': 'Vital records',
-	headstone: 'Headstones',
-	obituary: 'Obituaries',
-	military: 'Military',
-	document: 'Documents'
+	portrait: 'Retratos',
+	census: 'Censo',
+	'vital-record': 'Actas civiles y parroquiales',
+	headstone: 'Lápidas',
+	obituary: 'Necrológicas',
+	military: 'Militar',
+	document: 'Documentos'
 };
 
 export const MEDIA_ORDER: MediaCategory[] = [
@@ -173,10 +173,10 @@ export const MEDIA_ORDER: MediaCategory[] = [
 ];
 
 export const SOURCE_TIER_LABEL: Record<SourceTier, string> = {
-	direct: 'Direct',
-	secondary: 'Secondary',
-	interpretation: 'Interpretation',
-	inference: 'Inference'
+	direct: 'Directa',
+	secondary: 'Secundaria',
+	interpretation: 'Interpretación',
+	inference: 'Relato / Inferencia'
 };
 
 // --- Names & dates ---
@@ -187,7 +187,7 @@ export const SOURCE_TIER_LABEL: Record<SourceTier, string> = {
  * properly elsewhere, so the label keeps only the name.
  */
 export function cleanName(raw: string | undefined | null): string {
-	if (!raw) return 'Unnamed';
+	if (!raw) return 'Sin nombre';
 	let name = raw.trim();
 	// Trailing bracketed status notes, but never a leading "[Unknown]".
 	name = name.replace(/\s*\[[^\]]*\]\s*$/u, (match, offset: number) => (offset === 0 ? match : ''));
@@ -201,7 +201,7 @@ export function cleanName(raw: string | undefined | null): string {
 export function personDisplayName(
 	person: Pick<PublicPerson, 'displayName' | 'isRedactedPlaceholder'>
 ): string {
-	return person.isRedactedPlaceholder ? 'Protected relative' : cleanName(person.displayName);
+	return person.isRedactedPlaceholder ? 'Familiar vivo' : cleanName(person.displayName);
 }
 
 /** "A. Example" — for tight spaces such as fan-chart slices. */
@@ -229,11 +229,11 @@ export function yearOf(date: FuzzyDate | undefined): number | undefined {
 }
 
 const QUALIFIER_PREFIX: Partial<Record<FuzzyDate['qualifier'], string>> = {
-	about: 'c. ',
-	before: 'bef. ',
-	after: 'aft. ',
-	calculated: 'c. ',
-	between: 'c. '
+	about: 'ca. ',
+	before: 'ant. ',
+	after: 'post. ',
+	calculated: 'ca. ',
+	between: 'ca. '
 };
 
 export function yearLabel(date: FuzzyDate | undefined): string {
@@ -243,21 +243,21 @@ export function yearLabel(date: FuzzyDate | undefined): string {
 }
 
 export function lifespan(person: PublicPerson): string {
-	if (person.isRedactedPlaceholder) return 'Protected';
+	if (person.isRedactedPlaceholder) return 'Protegido';
 	const b = yearLabel(person.birth);
-	const d = person.isLiving ? 'Living' : yearLabel(person.death);
+	const d = person.isLiving ? 'Vivo' : yearLabel(person.death);
 	if (b && d) return `${b}–${d}`;
-	if (b) return `b. ${b}`;
-	if (d && d !== 'Living') return `d. ${d}`;
-	if (person.isLiving) return 'Living';
-	return 'Dates unknown';
+	if (b) return `n. ${b}`;
+	if (d && d !== 'Vivo') return `f. ${d}`;
+	if (person.isLiving) return 'Vivo';
+	return 'Sin fechas';
 }
 
 export function genLabel(generation: number | undefined): string {
 	return generation === undefined ? 'G–' : `G${generation}`;
 }
 
-const INT = new Intl.NumberFormat('en-US');
+const INT = new Intl.NumberFormat('es-AR');
 export function fmtInt(n: number): string {
 	return INT.format(n);
 }

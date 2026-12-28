@@ -131,8 +131,8 @@
 </script>
 
 <ModalShell
-	kicker="Family collaboration"
-	title="Contribute a document"
+	kicker="Colaboración familiar"
+	title="Aportar un documento"
 	size="lg"
 	onclose={() => archiveStore.closeModal()}
 >
@@ -207,7 +207,7 @@
 					id="c-title"
 					class="input"
 					data-autofocus
-					placeholder="Optional · e.g. 1908 marriage certificate, family note"
+					placeholder="Opcional · ej. acta de matrimonio 1929, nota familiar"
 					bind:value={title}
 				/>
 			</div>
@@ -238,13 +238,13 @@
 				</div>
 				<div class="field">
 					<label for="c-date">Approximate date</label>
-					<input id="c-date" class="input" placeholder="e.g. about 1908" bind:value={approximateDate} />
+					<input id="c-date" class="input" placeholder="ej. ca. 1908" bind:value={approximateDate} />
 				</div>
 			</div>
 
 			<div class="field">
 				<label for="c-place">Where was it made or found?</label>
-				<input id="c-place" class="input" placeholder="Town, county, country" bind:value={location} />
+				<input id="c-place" class="input" placeholder="Ciudad, provincia, país" bind:value={location} />
 			</div>
 
 			<div class="field">
@@ -252,7 +252,7 @@
 				<textarea
 					id="c-notes"
 					class="textarea"
-					placeholder="Names, dates and anything written on it. Where has it been kept?"
+					placeholder="Nombres, fechas y cualquier detalle relevante. ¿Dónde se conservaba?"
 					bind:value={notes}
 					aria-invalid={tried && !hasContent}
 					required={files.length === 0}
@@ -268,7 +268,7 @@
 				</div>
 				<div class="field">
 					<label for="c-rel">How are you related?</label>
-					<input id="c-rel" class="input" placeholder="e.g. great-granddaughter" bind:value={contributor.relation} />
+					<input id="c-rel" class="input" placeholder="ej. nieta, primo" bind:value={contributor.relation} />
 				</div>
 			</div>
 
@@ -299,7 +299,7 @@
 						: `Missing: ${missingLabels.join(', ')}`}
 				</p>
 			{/if}
-			<button type="button" class="btn btn--ghost" onclick={() => archiveStore.closeModal()}>Cancel</button>
+			<button type="button" class="btn btn--ghost" onclick={() => archiveStore.closeModal()}>Cancelar</button>
 			<button type="button" class="btn btn--primary" disabled={busy} onclick={submit}>
 				{#if busy}<Icon name="spinner" size={14} spin />{/if}
 				{intakeIsLive() ? 'Send for review' : 'Save receipt file'}

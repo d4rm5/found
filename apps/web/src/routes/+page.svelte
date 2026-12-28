@@ -98,10 +98,10 @@
 			<span class="notice-text">{archiveStore.warnings.join(' · ')}</span>
 			{#if archiveStore.sourceKind === 'local-file'}
 				<button type="button" class="link notice-action" onclick={() => archiveStore.openModal('drop-file')}>
-					Open updated file
+					Abrir archivo actualizado
 				</button>
 			{/if}
-			<button type="button" class="icon-btn" aria-label="Dismiss notice" onclick={() => (warningsDismissed = true)}>
+			<button type="button" class="icon-btn" aria-label="Cerrar aviso" onclick={() => (warningsDismissed = true)}>
 				<Icon name="close" size={14} />
 			</button>
 		</div>
@@ -112,7 +112,7 @@
 			{#if !archiveStore.bundle}
 				<div class="boot">
 					<Icon name="spinner" size={18} spin />
-					<p class="kicker">{archiveStore.loading ? 'Reading archive' : 'No archive loaded'}</p>
+					<p class="kicker">{archiveStore.loading ? 'Leyendo archivo' : 'Sin archivo cargado'}</p>
 				</div>
 			{:else}
 				{#key archiveStore.bundle.archiveId + archiveStore.bundle.generatedAt}
@@ -124,14 +124,14 @@
 						{#await loadAtlas(atlasAttempt)}
 							<div class="boot boot--late">
 								<Icon name="spinner" size={18} spin />
-								<p class="kicker">Opening the atlas</p>
+								<p class="kicker">Abriendo el atlas</p>
 							</div>
 						{:then { default: MapView }}
 							<MapView />
 						{:catch}
 							<div class="boot" role="alert">
-								<p class="kicker">The atlas could not be loaded</p>
-								<button type="button" class="btn" onclick={() => (atlasAttempt += 1)}>Try again</button>
+								<p class="kicker">No se pudo cargar el atlas</p>
+								<button type="button" class="btn" onclick={() => (atlasAttempt += 1)}>Reintentar</button>
 							</div>
 						{/await}
 					{:else if archiveStore.activeView === 'timeline'}
@@ -158,7 +158,7 @@
 </div>
 
 {#if ui.searchOpen}
-	<div class="search-sheet" role="dialog" aria-label="Search the archive" in:sheetIn out:sheetOut>
+	<div class="search-sheet" role="dialog" aria-label="Buscar en el archivo" in:sheetIn out:sheetOut>
 		<GlobalSearch mode="sheet" />
 	</div>
 {/if}

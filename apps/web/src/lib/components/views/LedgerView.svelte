@@ -73,12 +73,12 @@
 	<div class="top">
 		<header class="head">
 			<div>
-				<p class="kicker">Every person, one line each</p>
-				<h1 class="display">Research ledger</h1>
+				<p class="kicker">Cada persona en una línea</p>
+				<h1 class="display">Registro de investigación</h1>
 			</div>
 			<p class="count num">
 				<span class="count-n">{fmtInt(rows.length)}</span>
-				of {fmtInt(archiveStore.bundle?.people.length ?? 0)} people
+				de {fmtInt(archiveStore.bundle?.people.length ?? 0)} personas
 			</p>
 		</header>
 
@@ -88,30 +88,30 @@
 				<input
 					type="search"
 					class="search-input"
-					placeholder="Filter by name, place, occupation"
-					aria-label="Filter the ledger"
+					placeholder="Filtrar por nombre, lugar u oficio"
+					aria-label="Filtrar el registro"
 					value={archiveStore.searchQuery}
 					oninput={(e) => archiveStore.setSearchQuery(e.currentTarget.value)}
 				/>
 			</label>
 			<select
 				class="select"
-				aria-label="Epistemic grade"
+				aria-label="Nivel de evidencia"
 				value={archiveStore.epistemicFilter ?? ''}
 				onchange={(e) => archiveStore.setEpistemicFilter((e.currentTarget.value || null) as EpistemicGrade | null)}
 			>
-				<option value="">Any grade</option>
+				<option value="">Cualquier nivel</option>
 				{#each GRADE_ORDER as grade (grade)}
 					<option value={grade}>{GRADE_LABEL[grade]}</option>
 				{/each}
 			</select>
 			<select
 				class="select"
-				aria-label="Research status"
+				aria-label="Estado de investigación"
 				value={archiveStore.statusFilter ?? ''}
 				onchange={(e) => archiveStore.setStatusFilter((e.currentTarget.value || null) as ResearchStatus | null)}
 			>
-				<option value="">Any status</option>
+				<option value="">Cualquier estado</option>
 				{#each STATUS_ORDER as status (status)}
 					<option value={status}>{STATUS_LABEL[status]}</option>
 				{/each}
@@ -123,7 +123,7 @@
 					value={archiveStore.branchFilter ?? ''}
 					onchange={(e) => archiveStore.setBranchFilter(e.currentTarget.value || null)}
 				>
-					<option value="">Any branch</option>
+					<option value="">Cualquier rama</option>
 					{#each archiveStore.availableBranches as branch (branch)}
 						<option value={branch}>{branch}</option>
 					{/each}

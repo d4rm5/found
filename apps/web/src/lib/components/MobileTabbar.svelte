@@ -38,7 +38,7 @@
 {#if ui.moreOpen}
 	<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 	<div class="scrim" onclick={() => (ui.moreOpen = false)} in:fadeIn out:fadeOut></div>
-	<div class="more-sheet" role="dialog" aria-label="More views" in:sheetIn out:sheetOut>
+	<div class="more-sheet" role="dialog" aria-label="Más vistas" in:sheetIn out:sheetOut>
 		<div class="grabber" aria-hidden="true"></div>
 		<p class="kicker head">Research lenses</p>
 		<ul>
@@ -57,7 +57,7 @@
 				</li>
 			{/each}
 		</ul>
-		<p class="kicker head">Your own data</p>
+		<p class="kicker head">Tus propios datos</p>
 		<button
 			type="button"
 			class="row"
@@ -67,7 +67,7 @@
 			}}
 		>
 			<Icon name="folder" size={18} />
-			<span>Open local tree</span>
+			<span>Abrir árbol local</span>
 			<span class="row-note">.json · .ged · .gdz</span>
 		</button>
 	</div>

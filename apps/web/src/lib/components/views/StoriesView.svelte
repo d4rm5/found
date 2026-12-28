@@ -66,9 +66,9 @@
 	});
 
 	const TABS = $derived([
-		{ id: 'stories' as const, label: 'Stories', count: stories.length },
+		{ id: 'stories' as const, label: 'Historias', count: stories.length },
 		{ id: 'figures' as const, label: 'Notable figures', count: tier1.length + tier2.length },
-		{ id: 'audit' as const, label: 'Audit catches', count: view.contradictions.length },
+		{ id: 'audit' as const, label: 'Discrepancias', count: view.contradictions.length },
 		{ id: 'namesakes' as const, label: 'Namesake chains', count: view.namesakeChains.length }
 	]);
 
@@ -141,7 +141,7 @@
 
 						{#if cast.length > 0}
 							<section class="aside">
-								<h3 class="kicker aside-title">People in this story <span class="num">{cast.length}</span></h3>
+								<h3 class="kicker aside-title">Personas en esta historia <span class="num">{cast.length}</span></h3>
 								<div class="cast">
 									{#each cast as person (person.id)}
 										<PersonLine {person} showGrade active={archiveStore.selectedPersonId === person.id} />
@@ -245,22 +245,22 @@
 							</div>
 							<div class="catch-main">
 								<h3 class="catch-title serif">{item.record.title}</h3>
-								<p class="catch-claim"><span class="kicker">Claim</span>{item.record.claim}</p>
-								<p class="catch-res"><span class="kicker">Finding</span>{item.record.resolution}</p>
+								<p class="catch-claim"><span class="kicker">Afirmación</span>{item.record.claim}</p>
+								<p class="catch-res"><span class="kicker">Resolución</span>{item.record.resolution}</p>
 								{#if item.record.sourceIds && item.record.sourceIds.length > 0}
-									<p class="num catch-src">{item.record.sourceIds.length} sources compared</p>
+									<p class="num catch-src">{item.record.sourceIds.length} fuentes contrastadas</p>
 								{/if}
 							</div>
 						</li>
 					{:else}
-						<li class="empty">No audit catches with this status.</li>
+						<li class="empty">No hay discrepancias con este estado.</li>
 					{/each}
 				</ul>
 			</section>
 		{:else}
 			<section class="namesakes">
 				<p class="section-lede serif">
-					Names handed down the line. Each chain runs from the earliest bearer to the most recent.
+					Nombres transmitidos entre generaciones, desde el portador más antiguo al más reciente.
 				</p>
 				<ul class="chains">
 					{#each view.namesakeChains as chain (chain.name)}
@@ -279,7 +279,7 @@
 							</ol>
 						</li>
 					{:else}
-						<li class="empty">No repeated names have been detected.</li>
+						<li class="empty">No se detectaron cadenas de nombres repetidos.</li>
 					{/each}
 				</ul>
 			</section>

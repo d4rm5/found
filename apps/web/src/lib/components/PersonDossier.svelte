@@ -145,7 +145,7 @@
 	class={['dossier', ui.dossierExpanded && 'expanded', dragY !== null && 'dragging']}
 	style:--peek="{peekHeight}px"
 	style:--drag="{dragY ?? 0}px"
-	aria-label="Person dossier: {personDisplayName(person)}"
+	aria-label="Ficha de persona: {personDisplayName(person)}"
 	in:enter
 	out:exit
 >
@@ -166,18 +166,18 @@
 				{#if sig}
 					<TierMark tier={sig.tier} size={11} label />
 				{:else}
-					<span class="kicker"><Icon name="lock" size={11} /> Protected record</span>
+					<span class="kicker"><Icon name="lock" size={11} /> Registro protegido</span>
 				{/if}
 				<div class="head-tools">
 					<button
 						type="button"
 						class="icon-btn expand-btn"
-						aria-label={ui.dossierExpanded ? 'Collapse dossier' : 'Expand dossier'}
+						aria-label={ui.dossierExpanded ? 'Contraer ficha' : 'Expandir ficha'}
 						onclick={() => (ui.dossierExpanded = !ui.dossierExpanded)}
 					>
 						<Icon name={ui.dossierExpanded ? 'chevron-down' : 'chevron-up'} size={18} />
 					</button>
-					<button type="button" class="icon-btn" aria-label="Close dossier" onclick={() => ui.closePerson()}>
+					<button type="button" class="icon-btn" aria-label="Cerrar ficha" onclick={() => ui.closePerson()}>
 						<Icon name="close" size={17} />
 					</button>
 				</div>
@@ -206,12 +206,12 @@
 			</div>
 			<p class="kin">
 				{#if isRoot}
-					<Icon name="target" size={13} /> Tree is viewed from this person
+					<Icon name="target" size={13} /> El árbol se muestra desde esta persona
 				{:else if kinship?.found && rootPerson}
 					<Icon name="route" size={13} />
 					<span><strong>{kinship.label}</strong> of {personDisplayName(rootPerson)}</span>
 				{:else if isProband}
-					<Icon name="home" size={13} /> Home person of this archive
+					<Icon name="home" size={13} /> Persona raíz de este archivo
 				{/if}
 			</p>
 			{#if !person.isRedactedPlaceholder}
@@ -224,11 +224,11 @@
 		<div class="actions">
 			<button type="button" class="btn btn--primary" disabled={isRoot && archiveStore.activeView === 'tree' && archiveStore.treeMode !== 'path'} onclick={() => ui.viewAs(person.id)}>
 				<Icon name="target" size={15} />
-				Re-root tree here
+				Centrar árbol acá
 			</button>
 			<button type="button" class="btn" disabled={isProband} onclick={() => ui.pathToProband(person.id)}>
 				<Icon name="route" size={15} />
-				Find path to me
+				Ver parentesco
 			</button>
 		</div>
 	</div>
@@ -240,9 +240,7 @@
 					<Icon name="shield" size={16} />
 					<div class="protected-body">
 						<p>
-							Details are withheld for people who are living, marked private, or have no death
-							record and could still be 110 or younger. This label does not confirm whether someone
-							is alive.
+							Se ocultan los datos de personas vivas, marcadas como privadas o sin defunción registrada que podrían tener 110 años o menos. Esta etiqueta no confirma si la persona está viva.
 						</p>
 						{#if archiveStore.sourceKind === 'local-file'}
 							<p class="protected-hint">
@@ -256,7 +254,7 @@
 								onclick={() => archiveStore.openModal('drop-file')}
 							>
 								<Icon name="folder" size={14} />
-								Open updated file
+								Abrir archivo actualizado
 							</button>
 						{/if}
 					</div>
@@ -265,13 +263,13 @@
 		{:else}
 			<!-- Confidence breakdown -->
 			<section class="sec">
-				<h3 class="kicker sec-title">Confidence breakdown</h3>
+				<h3 class="kicker sec-title">Desglose de evidencia</h3>
 				<div class="conf-card">
 					<div class="conf-top">
 						<ConfidenceMeter {conf} variant="bars" size="lg" />
 						<div class="conf-grade">
 							<span class="conf-label">{conf.tierLabel}</span>
-							<span class="conf-sub">Strength {conf.bars} of 5</span>
+							<span class="conf-sub">Solidez {conf.bars} de 5</span>
 						</div>
 						<div class="conf-score">
 							<span class="num score-n">{conf.score}</span>
@@ -286,7 +284,7 @@
 						<div><dt>Sources cited</dt><dd class="num">{conf.sourceCount}</dd></div>
 						<div><dt>Evidence on file</dt><dd class="num">{conf.mediaCount}</dd></div>
 						<div>
-							<dt>Contradictions</dt>
+							<dt>Contradicciones</dt>
 							<dd class={[conf.hasContradictions && 'accent']}>
 								{conf.hasContradictions ? `${profile.contradictions.length} on record` : 'None on record'}
 							</dd>
@@ -308,7 +306,7 @@
 
 		{#if person.summary}
 			<section class="sec">
-				<h3 class="kicker sec-title">Biography</h3>
+				<h3 class="kicker sec-title">Biografía</h3>
 				<p class="prose bio">{person.summary}</p>
 			</section>
 		{/if}
@@ -318,7 +316,7 @@
 				<h3 class="kicker sec-title">Vital record</h3>
 				<dl class="facts">
 					<div>
-						<dt>Born</dt>
+						<dt>Nacimiento</dt>
 						<dd>
 							<span class="num">{person.birth?.raw ?? '—'}</span>
 							{#if profile.birthPlace}
@@ -329,7 +327,7 @@
 						</dd>
 					</div>
 					<div>
-						<dt>Died</dt>
+						<dt>Defunción</dt>
 						<dd>
 							<span class="num">{person.isLiving ? 'Living' : (person.death?.raw ?? '—')}</span>
 							{#if profile.deathPlace}
@@ -341,7 +339,7 @@
 					</div>
 					{#if profile.burialPlace}
 						<div>
-							<dt>Buried</dt>
+							<dt>Sepultura</dt>
 							<dd>
 								<button type="button" class="place-link" onclick={() => showPlace(profile.burialPlace)}>
 									{shortPlace(profile.burialPlace.canonicalName, 3)}
@@ -350,7 +348,7 @@
 						</div>
 					{/if}
 					{#if person.occupation}
-						<div><dt>Occupation</dt><dd>{person.occupation}</dd></div>
+						<div><dt>Oficio</dt><dd>{person.occupation}</dd></div>
 					{/if}
 					{#if person.nameVariants && person.nameVariants.length > 0}
 						<div><dt>Also recorded as</dt><dd>{person.nameVariants.join(' · ')}</dd></div>
@@ -368,7 +366,7 @@
 
 		{#if profile.parents.length + profile.spouses.length + profile.children.length + profile.siblings.length > 0}
 			<section class="sec">
-				<h3 class="kicker sec-title">Family</h3>
+				<h3 class="kicker sec-title">Familia</h3>
 				{#each [{ label: 'Parents', list: profile.parents }, { label: 'Spouses', list: profile.spouses }, { label: 'Children', list: profile.children }] as group (group.label)}
 					{#if group.list.length > 0}
 						<div class="family-group">
@@ -553,7 +551,7 @@
 				</button>
 				<button type="button" class="btn btn--sm" onclick={() => ui.openIntake('dispute', { personId: person.id })}>
 					<Icon name="flag" size={14} />
-					Dispute a fact
+					Señalar una discrepancia
 				</button>
 				<button type="button" class="btn btn--sm" onclick={() => ui.openIntake('suggest-node', { personId: person.id })}>
 					<Icon name="user-plus" size={14} />

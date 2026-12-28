@@ -86,7 +86,7 @@
 		<header class="head">
 			<div>
 				<p class="kicker">Primary material</p>
-				<h1 class="display">Evidence</h1>
+				<h1 class="display">Fuentes y documentos</h1>
 			</div>
 			<div class="seg" role="tablist" aria-label="Evidence type">
 				<button type="button" role="tab" aria-selected={tab === 'gallery'} onclick={() => (tab = 'gallery')}>
